@@ -51,6 +51,11 @@ create policy "demo read items" on public.work_items for select to anon using (t
 drop policy if exists "demo update items" on public.work_items;
 create policy "demo update items" on public.work_items for update to anon using (true) with check (true);
 
+-- Explicit read access for these two tables only (works whether or not the project
+-- grants API access to new tables automatically).
+grant usage on schema public to anon;
+grant select on public.team_members, public.work_items to anon;
+
 -- Restrict what anon can change to the action and override fields only (no inserts/deletes, no editing titles or links).
 revoke insert, delete on public.work_items from anon;
 revoke update on public.work_items from anon;
