@@ -1,0 +1,821 @@
+{
+  "manager": {
+    "id": "priya",
+    "name": "Priya Nair",
+    "role": "Engineering Manager, Checkout Platform"
+  },
+  "team": [
+    {
+      "id": "arjun",
+      "name": "Arjun Mehta",
+      "role": "Backend engineer",
+      "color": "#3B5BA9"
+    },
+    {
+      "id": "sara",
+      "name": "Sara Lim",
+      "role": "Frontend engineer",
+      "color": "#8A4FB5"
+    },
+    {
+      "id": "diego",
+      "name": "Diego Alvarez",
+      "role": "Site reliability",
+      "color": "#127A72"
+    },
+    {
+      "id": "meera",
+      "name": "Meera Iyer",
+      "role": "Mobile engineer",
+      "color": "#B4521F"
+    },
+    {
+      "id": "tom",
+      "name": "Tom Becker",
+      "role": "QA engineer",
+      "color": "#5B6B2F"
+    },
+    {
+      "id": "lena",
+      "name": "Lena Park",
+      "role": "Data engineer",
+      "color": "#A23B62"
+    },
+    {
+      "id": "kwame",
+      "name": "Kwame Boateng",
+      "role": "Backend engineer",
+      "color": "#2F6E9E"
+    }
+  ],
+  "items": [
+    {
+      "id": "wr-101",
+      "source": "jira",
+      "kind": "incident",
+      "ref": "PAY-1182",
+      "title": "Sev-2: 3DS card payments failing for ~4% of EU checkouts",
+      "summary": "Since 06:40, card payments that require 3-D Secure are timing out on the redirect back from some EU issuers. Roughly 4% of EU checkout attempts fail. Diego has a fix in review (checkout-api#913). Support has 31 tickets so far.",
+      "author": "diego",
+      "people": [
+        "diego",
+        "kwame"
+      ],
+      "assignee": "diego",
+      "status": "open",
+      "createdMin": 95,
+      "signals": {
+        "severity": "sev2",
+        "customerImpact": true,
+        "deliveryRisk": "Thursday's release",
+        "riskNote": "3DS incident"
+      },
+      "thread": [
+        {
+          "author": "diego",
+          "text": "Paging myself in. Error rate on /3ds/callback is up to 4.1% for EU issuers.",
+          "min": 95
+        },
+        {
+          "author": "kwame",
+          "text": "Looks like the 10s redirect timeout we shipped Tuesday. Some issuers take 12-15s.",
+          "min": 70
+        },
+        {
+          "author": "diego",
+          "text": "Fix up as checkout-api#913, needs one approval to ship.",
+          "min": 40
+        }
+      ],
+      "related": [
+        "wr-104",
+        "wr-106"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-102",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#checkout-eng",
+      "title": "Arjun is blocked on staging DB access for the ledger migration",
+      "summary": "Arjun can't run the ledger v2 migration dry-run because his staging database role expired. Security needs an approval from his manager before they'll restore it. The migration is on the critical path for Thursday's release.",
+      "author": "arjun",
+      "people": [
+        "arjun"
+      ],
+      "assignee": "arjun",
+      "status": "open",
+      "createdMin": 210,
+      "signals": {
+        "blocked": true,
+        "blockedBy": "a staging DB access approval",
+        "waitingOnManager": true,
+        "mentionsManager": true,
+        "deliveryRisk": "Thursday's release",
+        "riskNote": "ledger dry-run"
+      },
+      "thread": [
+        {
+          "author": "arjun",
+          "text": "@Priya my staging-db role expired overnight, Security says they need your approval in the access portal. Can't do the ledger dry-run until then.",
+          "min": 210
+        },
+        {
+          "author": "arjun",
+          "text": "Bumping this, it's the last step before Thursday's release checklist.",
+          "min": 45
+        }
+      ],
+      "related": [
+        "wr-103",
+        "wr-120"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-103",
+      "source": "email",
+      "kind": "email",
+      "ref": "rahul.verma@company.com",
+      "title": "Go/no-go needed on Thursday's payments release",
+      "summary": "Rahul (VP Engineering) wants a release-readiness go/no-go on Thursday's payments release by noon, before the leadership sync. Open risks: the live 3DS incident, the ledger migration dry-run that hasn't run yet, and the Apple Pay token issue.",
+      "author": "Rahul Verma (VP Engineering)",
+      "people": [],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 160,
+      "dueMin": 240,
+      "signals": {
+        "waitingOnManager": true,
+        "mentionsManager": true,
+        "exec": true
+      },
+      "thread": [
+        {
+          "author": "Rahul Verma (VP Engineering)",
+          "text": "Priya, can you send me a go/no-go on Thursday's release by noon? I want to know about the open incident too.",
+          "min": 160
+        }
+      ],
+      "related": [
+        "wr-101",
+        "wr-102",
+        "wr-105"
+      ],
+      "links": [
+        {
+          "to": "wr-101",
+          "type": "depends_on"
+        },
+        {
+          "to": "wr-102",
+          "type": "depends_on"
+        },
+        {
+          "to": "wr-105",
+          "type": "depends_on"
+        }
+      ]
+    },
+    {
+      "id": "wr-104",
+      "source": "github",
+      "kind": "pr",
+      "ref": "checkout-api#913",
+      "title": "Fix 3DS redirect timeout for slow EU issuers",
+      "summary": "Raises the 3DS callback timeout from 10s to 25s and adds a retry for issuers returning 504. Fixes PAY-1182. CI is green; needs one approving review before it can ship.",
+      "author": "diego",
+      "people": [
+        "diego",
+        "kwame"
+      ],
+      "assignee": "diego",
+      "status": "open",
+      "createdMin": 40,
+      "signals": {
+        "reviewRequested": true,
+        "linkedIncident": true,
+        "waitingOnManager": true
+      },
+      "thread": [
+        {
+          "author": "diego",
+          "text": "Opened PR. Tested against the issuer sandbox with 15s delays.",
+          "min": 40
+        },
+        {
+          "author": "kwame",
+          "text": "Code looks fine. @Priya can you approve as the payments service owner? Then Diego can ship.",
+          "min": 22
+        }
+      ],
+      "related": [
+        "wr-101"
+      ],
+      "links": [
+        {
+          "to": "wr-101",
+          "type": "fixes"
+        }
+      ]
+    },
+    {
+      "id": "wr-105",
+      "source": "jira",
+      "kind": "ticket",
+      "ref": "PAY-1150",
+      "title": "Apple Pay token refresh failing (release blocker)",
+      "summary": "Apple Pay payment tokens fail to refresh after 24 hours on iOS 5.12. Meera has a fix ready but needs the renewed Apple Pay merchant certificate, which only an account admin can generate.",
+      "author": "meera",
+      "people": [
+        "meera"
+      ],
+      "assignee": "meera",
+      "status": "open",
+      "createdMin": 1320,
+      "dueMin": 1260,
+      "signals": {
+        "blocked": true,
+        "blockedBy": "the Apple Pay merchant certificate renewal",
+        "releaseBlocker": true,
+        "deliveryRisk": "Thursday's release",
+        "riskNote": "Apple Pay certificate"
+      },
+      "thread": [
+        {
+          "author": "meera",
+          "text": "Fix is ready, but I can't test it until the merchant cert is renewed. Who has admin on the Apple developer account?",
+          "min": 1320
+        },
+        {
+          "author": "meera",
+          "text": "Still waiting on the cert. Marking this blocked.",
+          "min": 180
+        }
+      ],
+      "related": [
+        "wr-103"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-106",
+      "source": "email",
+      "kind": "email",
+      "ref": "ops@northwindretail.com",
+      "title": "Northwind Retail reports duplicate charges for 12 shoppers",
+      "summary": "Northwind Retail (enterprise account) says 12 shoppers were charged twice this morning. The timing matches the 3DS incident, so these may be retries after timeouts. No one on the team has picked this up yet.",
+      "author": "Northwind Retail Ops",
+      "people": [],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 70,
+      "signals": {
+        "customerImpact": true,
+        "exec": true,
+        "unassigned": true
+      },
+      "thread": [
+        {
+          "author": "Northwind Retail Ops",
+          "text": "We have 12 customers reporting double charges since about 7 am. Can someone confirm whether refunds will be automatic?",
+          "min": 70
+        }
+      ],
+      "related": [
+        "wr-101",
+        "wr-109"
+      ],
+      "links": [
+        {
+          "to": "wr-101",
+          "type": "possibly_related"
+        }
+      ]
+    },
+    {
+      "id": "wr-123",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#support-escalations",
+      "title": "Support: 31 tickets about failed card payments, citing PAY-1182",
+      "summary": "Support has 31 customer tickets about failed card payments since 06:40, all tagged to PAY-1182. They're asking for an ETA they can share with customers.",
+      "author": "Support team",
+      "people": [
+        "diego"
+      ],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 100,
+      "signals": {},
+      "thread": [
+        {
+          "author": "Support team",
+          "text": "31 tickets so far on failed card payments, all linked to PAY-1182. Any ETA we can share?",
+          "min": 100
+        }
+      ],
+      "related": [
+        "wr-101"
+      ],
+      "links": [
+        {
+          "to": "wr-101",
+          "type": "references"
+        }
+      ]
+    },
+    {
+      "id": "wr-107",
+      "source": "github",
+      "kind": "pr",
+      "ref": "checkout-web#2210",
+      "title": "Address autocomplete on the shipping step",
+      "summary": "Sara's PR adds address autocomplete to the shipping form. It has been waiting for your review for over a day; the feature is in this sprint's goal.",
+      "author": "sara",
+      "people": [
+        "sara"
+      ],
+      "assignee": "sara",
+      "status": "open",
+      "createdMin": 1580,
+      "signals": {
+        "reviewRequested": true,
+        "waitingOnManager": true,
+        "staleHours": 26
+      },
+      "thread": [
+        {
+          "author": "sara",
+          "text": "Requested review from @Priya. Screenshots in the description.",
+          "min": 1580
+        }
+      ],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-108",
+      "source": "slack",
+      "kind": "message",
+      "ref": "DM from Tom",
+      "title": "Tom can't run the regression suite: QA environment is down",
+      "summary": "The shared QA environment has been down since 08:10 after a failed config push from the Platform team. Tom can't run the release regression suite until it's back.",
+      "author": "tom",
+      "people": [
+        "tom"
+      ],
+      "assignee": "tom",
+      "status": "open",
+      "createdMin": 50,
+      "signals": {
+        "blocked": true,
+        "blockedBy": "the QA environment outage (Platform team)",
+        "mentionsManager": true
+      },
+      "thread": [
+        {
+          "author": "tom",
+          "text": "QA env is down again, Platform pushed a bad config. Regression for Thursday can't start. Could you nudge their EM?",
+          "min": 50
+        }
+      ],
+      "related": [
+        "wr-113"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-109",
+      "source": "jira",
+      "kind": "bug",
+      "ref": "PAY-1171",
+      "title": "Refund webhook retries exhaust the provider rate limit",
+      "summary": "When many refunds are issued together, webhook retries hit the provider's rate limit and some refunds stall. Kwame is on it; needed today so the Northwind refunds go through.",
+      "author": "kwame",
+      "people": [
+        "kwame"
+      ],
+      "assignee": "kwame",
+      "status": "open",
+      "createdMin": 900,
+      "dueMin": 420,
+      "signals": {
+        "severity": "sev3"
+      },
+      "thread": [
+        {
+          "author": "kwame",
+          "text": "Adding exponential backoff and a per-merchant queue. ETA this afternoon.",
+          "min": 120
+        }
+      ],
+      "related": [
+        "wr-106"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-110",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#data-requests",
+      "title": "Lena's conversion dashboard is delayed: waiting on Growth's schema",
+      "summary": "The checkout conversion pipeline is a day late because the Growth team hasn't shared the updated events schema. Lena has asked twice.",
+      "author": "lena",
+      "people": [
+        "lena"
+      ],
+      "assignee": "lena",
+      "status": "open",
+      "createdMin": 300,
+      "signals": {
+        "blocked": true,
+        "blockedBy": "the events schema from the Growth team"
+      },
+      "thread": [
+        {
+          "author": "lena",
+          "text": "Still waiting on the v4 events schema from Growth. Dashboard will slip at least a day.",
+          "min": 300
+        }
+      ],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-111",
+      "source": "jira",
+      "kind": "ticket",
+      "ref": "Sprint 42",
+      "title": "Sprint 42: 3 stories at risk of slipping",
+      "summary": "Three stories (PAY-1150, PAY-1159, PAY-1162) are unlikely to finish by Friday at the current burn-down. A scope call is needed before tomorrow's stand-up.",
+      "author": "Jira automation",
+      "people": [
+        "meera",
+        "sara"
+      ],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 240,
+      "dueMin": 1380,
+      "signals": {
+        "mentionsManager": true,
+        "waitingOnManager": true
+      },
+      "thread": [],
+      "related": [
+        "wr-105",
+        "wr-119"
+      ],
+      "links": [
+        {
+          "to": "wr-105",
+          "type": "depends_on"
+        }
+      ]
+    },
+    {
+      "id": "wr-112",
+      "source": "email",
+      "kind": "email",
+      "ref": "ana.costa@company.com",
+      "title": "Sign-off requested: Checkout v3 design review",
+      "summary": "Ana (Product) asks for your sign-off on the Checkout v3 designs so engineering can start next sprint. Feedback is due end of day.",
+      "author": "Ana Costa (Product Manager)",
+      "people": [
+        "sara"
+      ],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 400,
+      "dueMin": 480,
+      "signals": {
+        "waitingOnManager": true
+      },
+      "thread": [
+        {
+          "author": "Ana Costa (Product Manager)",
+          "text": "Hi Priya, designs are final in Figma. Could you sign off by EOD so we can plan sprint 43?",
+          "min": 400
+        }
+      ],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-113",
+      "source": "github",
+      "kind": "ci",
+      "ref": "payments-e2e",
+      "title": "Flaky test: payments-e2e failing 30% of runs on main",
+      "summary": "The payments end-to-end suite has failed 9 of the last 30 runs on main, all in the saved-cards spec. Nobody owns the fix yet.",
+      "author": "GitHub Actions",
+      "people": [
+        "tom"
+      ],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 600,
+      "signals": {
+        "unassigned": true
+      },
+      "thread": [],
+      "related": [
+        "wr-108"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-114",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#eng-announcements",
+      "title": "Platform: Node 22 upgrade window next Tuesday",
+      "summary": "The Platform team will upgrade shared runners to Node 22 next Tuesday, 10:00-12:00. No action needed unless services pin an older version.",
+      "author": "Platform team",
+      "people": [],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 360,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-115",
+      "source": "jira",
+      "kind": "ticket",
+      "ref": "PAY-1140",
+      "title": "Idempotency keys for the payout API",
+      "summary": "Kwame is adding idempotency keys to payout requests to stop duplicate payouts on retry. In progress, on track for Friday.",
+      "author": "kwame",
+      "people": [
+        "kwame"
+      ],
+      "assignee": "kwame",
+      "status": "open",
+      "createdMin": 2800,
+      "dueMin": 4300,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-116",
+      "source": "github",
+      "kind": "pr",
+      "ref": "checkout-api#911",
+      "title": "Bump stripe-node from 14.2 to 14.5",
+      "summary": "Automated dependency update. Minor version, CI passing.",
+      "author": "dependabot",
+      "people": [],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 1100,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-117",
+      "source": "email",
+      "kind": "email",
+      "ref": "finops@company.com",
+      "title": "Monthly cloud cost report: checkout up 8% month on month",
+      "summary": "Checkout services cost 8% more than last month, mainly from the new fraud-scoring workers. FinOps asks teams to review by the end of the month.",
+      "author": "FinOps",
+      "people": [],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 700,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-118",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#checkout-mobile",
+      "title": "Android 5.12 rolled out to 20% of users",
+      "summary": "Meera: Android 5.12 is at 20% rollout. Crash-free rate is 99.7%, in line with 5.11.",
+      "author": "meera",
+      "people": [
+        "meera"
+      ],
+      "assignee": "meera",
+      "status": "open",
+      "createdMin": 140,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-119",
+      "source": "jira",
+      "kind": "ticket",
+      "ref": "PAY-1159",
+      "title": "Accessibility: focus order on the payment form",
+      "summary": "Keyboard focus jumps from card number to the footer, skipping the expiry and CVC fields. Sara owns it; due next week.",
+      "author": "sara",
+      "people": [
+        "sara"
+      ],
+      "assignee": "sara",
+      "status": "open",
+      "createdMin": 4200,
+      "dueMin": 7000,
+      "signals": {},
+      "thread": [],
+      "related": [
+        "wr-111"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-120",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#checkout-eng",
+      "title": "Ledger v2 RFC is ready for comments",
+      "summary": "Arjun shared the ledger v2 RFC. Comments are open until Monday.",
+      "author": "arjun",
+      "people": [
+        "arjun"
+      ],
+      "assignee": "arjun",
+      "status": "open",
+      "createdMin": 1000,
+      "signals": {},
+      "thread": [],
+      "related": [
+        "wr-102"
+      ],
+      "links": []
+    },
+    {
+      "id": "wr-121",
+      "source": "github",
+      "kind": "pr",
+      "ref": "checkout-api#909",
+      "title": "Refactor cart totals service",
+      "summary": "Kwame's refactor of the cart totals service. Arjun is reviewing; no action needed from you.",
+      "author": "kwame",
+      "people": [
+        "kwame",
+        "arjun"
+      ],
+      "assignee": "kwame",
+      "status": "open",
+      "createdMin": 1500,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-122",
+      "source": "email",
+      "kind": "email",
+      "ref": "partners@adyen.com",
+      "title": "Payment provider: Payments API v68 deprecated in 6 months",
+      "summary": "The payment provider will retire API v68 in six months. Checkout uses v68 in two services. Worth adding to next quarter's plan.",
+      "author": "Payment provider",
+      "people": [],
+      "assignee": null,
+      "status": "open",
+      "createdMin": 1300,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-130",
+      "source": "github",
+      "kind": "pr",
+      "ref": "checkout-api#905",
+      "title": "Retry policy for payment provider timeouts merged",
+      "summary": "Diego's retry policy for provider timeouts was merged and deployed.",
+      "author": "diego",
+      "people": [
+        "diego"
+      ],
+      "assignee": "diego",
+      "status": "done",
+      "createdMin": 2000,
+      "completedMin": 180,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-131",
+      "source": "jira",
+      "kind": "bug",
+      "ref": "PAY-1133",
+      "title": "Promo code stacking bug fixed",
+      "summary": "Sara fixed the bug that let two promo codes stack on one order.",
+      "author": "sara",
+      "people": [
+        "sara"
+      ],
+      "assignee": "sara",
+      "status": "done",
+      "createdMin": 3000,
+      "completedMin": 240,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-132",
+      "source": "github",
+      "kind": "deploy",
+      "ref": "checkout-web v3.18.0",
+      "title": "checkout-web v3.18.0 deployed to production",
+      "summary": "Includes saved-cards UI and the promo code fix. No errors after deploy.",
+      "author": "GitHub Actions",
+      "people": [
+        "sara"
+      ],
+      "assignee": null,
+      "status": "done",
+      "createdMin": 320,
+      "completedMin": 300,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-133",
+      "source": "jira",
+      "kind": "ticket",
+      "ref": "PAY-1128",
+      "title": "Gift card balance check latency resolved",
+      "summary": "Kwame cut p95 latency for gift card balance checks from 1.8s to 240ms.",
+      "author": "kwame",
+      "people": [
+        "kwame"
+      ],
+      "assignee": "kwame",
+      "status": "done",
+      "createdMin": 5000,
+      "completedMin": 420,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-134",
+      "source": "slack",
+      "kind": "message",
+      "ref": "#checkout-mobile",
+      "title": "iOS 5.12 approved by the App Store",
+      "summary": "Meera: iOS 5.12 passed App Store review and is ready to release.",
+      "author": "meera",
+      "people": [
+        "meera"
+      ],
+      "assignee": "meera",
+      "status": "done",
+      "createdMin": 400,
+      "completedMin": 380,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    },
+    {
+      "id": "wr-135",
+      "source": "github",
+      "kind": "pr",
+      "ref": "checkout-web#2198",
+      "title": "Saved cards UI merged",
+      "summary": "Sara's saved-cards UI was merged and shipped in v3.18.0.",
+      "author": "sara",
+      "people": [
+        "sara"
+      ],
+      "assignee": "sara",
+      "status": "done",
+      "createdMin": 2600,
+      "completedMin": 520,
+      "signals": {},
+      "thread": [],
+      "related": [],
+      "links": []
+    }
+  ]
+}

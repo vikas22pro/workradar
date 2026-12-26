@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>WorkRadar PRD</title><link rel="stylesheet" href="base.css">
+<style>
+.callout { border-left: 3px solid #B23A26; padding: 2pt 0 2pt 8pt; margin: 4pt 0 0; }
+td.t { white-space: nowrap; color: #4A5568; }
+</style></head>
+<body>
+<h1>WorkRadar: Product Requirements Document</h1>
+<p class="meta">Author: Vikas Kumar. Version 2.0, December 2026.</p>
+<div class="rule"></div>
+
+<section>
+  <h2>Problem statement</h2>
+  <p>Engineering managers get a steady stream of information from Slack, Jira, GitHub and email: some needs action, some monitoring, most is informational. Managers sort it by hand to answer five questions: <em>What needs my attention? Is anyone waiting for my decision? Is anyone on my team blocked? Are our delivery commitments at risk? What should I prioritise today?</em></p>
+  <p class="callout"><strong>The problem is not a lack of information. It is the inability to see quickly what matters, why it matters and what action is required.</strong> The result: delayed decisions, unresolved blockers, constant context switching and a heavier mental load.</p>
+</section>
+
+<div class="grid2">
+  <section>
+    <h2>Target users</h2>
+    <ul>
+      <li><strong>Primary:</strong> engineering managers of 5 to 12 engineers at mid-sized tech companies.</li>
+      <li><strong>Secondary:</strong> tech leads and delivery managers.</li>
+      <li><strong>Later:</strong> directors (multi-team roll-up).</li>
+    </ul>
+  </section>
+  <section>
+    <h2>User persona</h2>
+    <div class="box">
+      <h3>Priya, Engineering Manager</h3>
+      <p>Owns team execution, technical decisions and delivery commitments; spends much of her day in meetings.</p>
+      <p><strong>Wants:</strong> not to know everything, but to know where her involvement makes a difference.</p>
+      <p style="margin:0"><strong>Fears:</strong> finding an issue too late, when stepping in earlier would have prevented a delay.</p>
+    </div>
+  </section>
+</div>
+
+<section>
+  <h2>User journey: Priya's morning today</h2>
+  <table>
+    <tr><th style="width:8%">Time</th><th style="width:47%">What happens</th><th>Frustration</th></tr>
+    <tr><td class="t">9:00</td><td><strong>Slack:</strong> unread channels, DMs, mentions. Buried in them, an engineer asked for a decision that is blocking two others.</td><td>Important requests hide among routine chatter</td></tr>
+    <tr><td class="t">9:10</td><td><strong>Email:</strong> her VP wants a release-readiness update by noon.</td><td>Another priority to remember</td></tr>
+    <tr><td class="t">9:20</td><td><strong>Jira:</strong> finds a blocked ticket, but has to dig to learn why.</td><td>Status without context</td></tr>
+    <tr><td class="t">9:30</td><td><strong>GitHub:</strong> a pull request is waiting for her approval.</td><td>More switching, more pending decisions</td></tr>
+    <tr><td class="t">9:40</td><td>Builds a priority list in her head for stand-up.</td><td>Relies on memory</td></tr>
+    <tr><td class="t">10:00</td><td><strong>Stand-up:</strong> two engineers have waited on her decision since yesterday. She missed the Slack message.</td><td>She became the bottleneck</td></tr>
+  </table>
+  <p style="margin-top:4pt">After 30 to 45 minutes she still isn't sure she saw everything. <strong>With WorkRadar</strong> all three surface before stand-up, with why and what to do.</p>
+</section>
+
+<div class="grid2" style="break-inside:avoid">
+  <section>
+    <h2>Key pain points</h2>
+    <ul>
+      <li>Overload: updates that don't need her</li>
+      <li>No clear order of priority</li>
+      <li>One issue's context spans three apps</li>
+      <li>Blockers discovered late</li>
+      <li>Missed requests make her the bottleneck</li>
+      <li>No confidence that nothing was missed</li>
+    </ul>
+    <p class="callout" style="margin-top:2pt">Biggest: spending real time staying informed and <em>still</em> finding important issues too late.</p>
+  </section>
+  <section>
+    <h2>Solution options considered</h2>
+    <table>
+      <tr><th style="width:36%">Option</th><th>Decision</th></tr>
+      <tr><td><strong>Ranked situations</strong></td><td><strong>Build, as the hero:</strong> linked items grouped, not an inbox</td></tr>
+      <tr><td><strong>Concise AI digest</strong></td><td><strong>Build, as support:</strong> 30-second read</td></tr>
+      <tr><td>Visual radar</td><td>Removed: it repeated the counts</td></tr>
+      <tr><td>Ask-anything assistant</td><td>Later: trust the data first</td></tr>
+    </table>
+  </section>
+</div>
+
+<section>
+  <h2>Success metrics</h2>
+  <table>
+    <tr><th style="width:36%">Metric</th><th style="width:22%">Target</th><th>How we measure</th></tr>
+    <tr><td><strong>North star:</strong> triage time</td><td>Under 10 min (from 30+)</td><td>Session timing; self-report</td></tr>
+    <tr><td>Decisions waiting on her 24h+</td><td>Near zero</td><td>"Waiting on you" items by age</td></tr>
+    <tr><td>Blocker wait for her action</td><td>Halved</td><td>Blocked flag to first action</td></tr>
+    <tr><td><strong>Guardrails:</strong> misses; AI errors</td><td>Under 5%; under 2%</td><td>"Should be higher" flags; grounding drops</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>MVP scope</h2>
+  <div class="grid2">
+    <ul>
+      <li><strong>In:</strong> one team; four tools on mock data</li>
+      <li>Ranked situations, digest, detail, search</li>
+      <li>Actions with undo; states; Supabase; Vercel</li>
+    </ul>
+    <ul>
+      <li><strong>Out:</strong> live connectors and write-back</li>
+      <li>Notifications and scheduled digests</li>
+      <li>Login, roles, multi-team roll-ups; mobile apps</li>
+    </ul>
+  </div>
+</section>
+
+<div class="grid2">
+  <section>
+    <h2>Assumptions</h2>
+    <ul>
+      <li>Managers trust a ranking only if it shows <em>why</em>; a small model writes the digest cheaply.</li>
+      <li>Signals and explicit links (ticket keys, issue links) are in official read-only APIs.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Key risks and mitigations</h2>
+    <ul>
+      <li><strong>Privacy:</strong> read-only scopes, short retention.</li>
+      <li><strong>AI errors:</strong> rules rank, AI only writes; uncited lines dropped.</li>
+      <li><strong>Wrong merge:</strong> explicit links only; Split.</li>
+    </ul>
+  </section>
+</div>
+
+<section style="margin-bottom:0">
+  <h2>Features</h2>
+  <table>
+    <tr><th style="width:52%">Must-have (MVP)</th><th>Nice-to-have (next)</th></tr>
+    <tr><td><strong>Ranked situations (hero):</strong> <span class="tag now">Act now</span> <span class="tag today">Today</span> <span class="tag fyi">FYI</span>; merged only on explicit links, ranked by the most urgent item, with why and next step; uncertain links "possibly related"</td><td><strong>Live read-only connectors</strong> for all four tools</td></tr>
+    <tr><td><strong>Concise AI digest:</strong> needs you, waiting on you, blocked, delivery risk</td><td><strong>Write-back</strong> to source tools</td></tr>
+    <tr><td><strong>Assign, Snooze, Resolve</strong> per situation; each decision keeps its own action; undo; "Waiting on you" filter; search by item</td><td><strong>Slack digest</strong>, alerts, <strong>Ask WorkRadar</strong></td></tr>
+  </table>
+</section>
+</body></html>

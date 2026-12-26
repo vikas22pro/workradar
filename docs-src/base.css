@@ -1,0 +1,30 @@
+@font-face { font-family: "SG"; src: url(schibsted-grotesk-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: "SG"; src: url(schibsted-grotesk-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: "SG"; src: url(schibsted-grotesk-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: "SG"; src: url(schibsted-grotesk-latin-700-normal.woff2); font-weight: 700; }
+@page { size: Letter; margin: 0.5in 0.55in; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "SG", sans-serif; font-size: 11pt; line-height: 1.32; color: #18202F; }
+h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+h2 { font-size: 12.5pt; font-weight: 700; margin: 0 0 3pt; letter-spacing: -0.01em; }
+h3 { font-size: 11pt; font-weight: 600; margin: 0 0 2pt; }
+p { margin: 0 0 4pt; }
+ul, ol { margin: 0 0 4pt; padding-left: 14pt; }
+li { margin: 0 0 1.5pt; }
+.meta { color: #4A5568; margin-top: 3pt; }
+.rule { height: 3px; background: linear-gradient(90deg, #B23A26 0 16%, #D9930D 16% 32%, #127A72 32% 48%, #DCE1E8 48%); margin: 8pt 0 10pt; border-radius: 2px; }
+section { margin-bottom: 8pt; }
+.box, tr { break-inside: avoid; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; }
+.box { border: 1px solid #DCE1E8; border-radius: 6px; padding: 6pt 8pt; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 3pt 5pt; border-bottom: 1px solid #DCE1E8; }
+th { font-weight: 600; background: #F2F4F7; }
+.muted { color: #4A5568; }
+.tag { display: inline-block; border-radius: 99px; padding: 0 6pt; font-weight: 600; font-size: 10pt; }
+.now { background: #FBEBE8; color: #B23A26; } .today { background: #FBF2DF; color: #8A5A00; } .fyi { background: #E3F2F0; color: #0F6E66; }
+strong { font-weight: 600; }
+code { font-family: "SG", sans-serif; background: #F2F4F7; padding: 0 3pt; border-radius: 3px; }
+
+h2 { break-after: avoid; }
