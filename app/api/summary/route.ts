@@ -112,7 +112,11 @@ export async function POST(req: Request) {
         messages: [{ role: "user", content: `Snapshot:\n${JSON.stringify(snapshot)}` }],
       }),
     });
-    if (!res.ok) throw new Error(`Anthropic API ${res.status}`);
+    if (!res.ok) {
+      // Log the API's own error message (never the key) so failures can be diagnosed from Vercel logs.
+      const detail = await res.text().catch(() => "");
+      throw new Error(`Anthropic API ${res.status}: ${detail.slice(0, 300)}`);
+    }
     const data = await res.json();
     const text: string = data?.content?.find((c: { type: string }) => c.type === "text")?.text ?? "";
     const parsed = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
